@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Base (globals) ---------- */
+@layer base {
+  body {
+    @apply text-gray-900 bg-gray-50;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  }
+
+  html.dark body { @apply bg-slate-950 text-slate-100; }
+}
+
+/* ---------- Custom components ---------- */
+@layer components {
+  /* Cards */
+  .card { @apply bg-white shadow-sm rounded-2xl ring-1 ring-gray-100; }
+  .card-body { @apply p-6; }
+  html.dark .card { @apply bg-slate-900 ring-slate-800; }
+
+  /* Buttons */
+  .btn { @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium transition rounded-lg; }
+  .btn-primary { @apply text-white bg-indigo-600 hover:bg-indigo-700; }
+  .btn-outline { @apply px-4 py-2 text-sm text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-100; }
+  html.dark .btn-outline { @apply border-slate-700 text-slate-100 hover:bg-slate-800; }
+  html.dark .btn-primary { @apply bg-indigo-500 hover:bg-indigo-400; }
+
+  /* Inputs */
+  .input { @apply block w-full border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500; }
+  .label { @apply text-sm font-medium text-gray-700; }
+  html.dark .input { @apply bg-slate-900 border-slate-700 text-slate-100; }
+  html.dark .label { @apply text-slate-300; }
+
+  /* Nav */
+  .nav-link { @apply text-sm font-medium text-gray-600 hover:text-gray-900; }
+  .nav-active { @apply font-semibold text-gray-900; }
+  html.dark .nav-link { @apply text-slate-300 hover:text-white; }
+  html.dark .nav-active { @apply text-white; }
+}
